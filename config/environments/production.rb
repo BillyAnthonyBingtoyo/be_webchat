@@ -69,6 +69,13 @@ Rails.application.configure do
   # the I18n.default_locale when a translation cannot be found).
   config.i18n.fallbacks = true
 
+  config.action_cable.mount_path = '/cable'
+  config.action_cable.disable_request_forgery_protection = true
+  config.action_cable.allowed_request_origins = [
+    'https://fe-webchat.vercel.app', # ganti dengan domain Vercel kamu
+    'http://localhost:3000' # untuk dev (opsional)
+  ]
+
   # Enable DNS rebinding protection and other `Host` header attacks.
   # config.hosts = [
   #   "example.com",     # Allow requests from example.com
